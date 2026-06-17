@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Painel Admin</title>
+<style>
+:root{--bg:#0f0f13;--sf:#18181f;--sf2:#22222c;--bd:#2e2e3a;--ac:#7c5cfc;--ac2:#a78bfa;--gn:#22c55e;--rd:#ef4444;--yw:#f59e0b;--tx:#e8e8f0;--mt:#6b6b80;--fn:'Segoe UI',system-ui,sans-serif;--mo:'Fira Code',monospace;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--tx);font-family:var(--fn);font-size:14px;min-height:100vh;}
+header{background:var(--sf);border-bottom:1px solid var(--bd);padding:13px 22px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-size:15px;font-weight:700;color:var(--ac2);}
+.logo span{color:var(--mt);font-weight:400;font-size:12px;margin-left:8px;}
+.cs{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mt);}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mt);transition:.3s;}
+.dot.ok{background:var(--gn);box-shadow:0 0 6px var(--gn);}
+.dot.er{background:var(--rd);}
+#cfg{background:var(--sf);border-bottom:1px solid var(--bd);padding:14px 22px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;}
+.fi{display:flex;flex-direction:column;gap:4px;flex:1;min-width:190px;}
+.fi label{font-size:10px;color:var(--mt);text-transform:uppercase;letter-spacing:.7px;}
+input[type=text],input[type=password]{background:var(--sf2);border:1px solid var(--bd);border-radius:6px;color:var(--tx);font-family:var(--fn);font-size:13px;padding:7px 11px;outline:none;width:100%;}
+input:focus{border-color:var(--ac);}
+.btn{padding:8px 15px;border-radius:6px;border:none;font-family:var(--fn);font-size:13px;cursor:pointer;transition:opacity .15s,transform .1s;white-space:nowrap;}
+.btn:active{transform:scale(.97);}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.bp{background:var(--ac);color:#fff;font-weight:600;}.bp:hover:not(:disabled){opacity:.85;}
+.bg{background:var(--gn);color:#000;font-weight:700;}.bg:hover:not(:disabled){opacity:.85;}
+.bh{background:var(--sf2);color:var(--tx);border:1px solid var(--bd);}.bh:hover{border-color:var(--ac);color:var(--ac2);}
+.bd2{background:var(--rd);color:#fff;font-size:11px;padding:4px 9px;}
+.bw{background:var(--yw);color:#000;font-size:11px;padding:4px 9px;font-weight:700;}
+.bok{background:var(--gn);color:#000;font-size:11px;padding:4px 9px;font-weight:700;}
+.bsm{font-size:11px;padding:5px 9px;}
+main{display:grid;grid-template-columns:310px 1fr;height:calc(100vh - 112px);}
+aside{background:var(--sf);border-right:1px solid var(--bd);padding:18px;display:flex;flex-direction:column;gap:15px;overflow-y:auto;}
+.st{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--mt);padding-bottom:7px;border-bottom:1px solid var(--bd);}
+.fg{display:flex;flex-direction:column;gap:4px;}
+.fg label{font-size:10px;color:var(--mt);text-transform:uppercase;letter-spacing:.6px;}
+select{background:var(--sf2);border:1px solid var(--bd);border-radius:6px;color:var(--tx);font-family:var(--fn);font-size:13px;padding:7px 9px;outline:none;width:100%;}
+select:focus{border-color:var(--ac);}
+.qr{display:flex;gap:8px;}.qr input{width:65px;flex:none;}
+.rb{background:var(--sf2);border:1px solid var(--gn);border-radius:8px;padding:13px;display:none;flex-direction:column;gap:9px;}
+.rl{font-size:10px;color:var(--gn);text-transform:uppercase;letter-spacing:.8px;}
+.rk{font-family:var(--mo);font-size:15px;color:#fff;letter-spacing:2px;font-weight:700;word-break:break-all;}
+.rm{font-size:11px;color:var(--mt);}
+.ra{display:flex;gap:7px;}
+.lb{background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:11px;max-height:140px;overflow-y:auto;font-family:var(--mo);font-size:12px;line-height:2;}
+.li{color:var(--ac2);}
+section{display:flex;flex-direction:column;overflow:hidden;}
+.th{padding:13px 18px;border-bottom:1px solid var(--bd);background:var(--sf);display:flex;align-items:center;justify-content:space-between;gap:11px;flex-wrap:wrap;}
+.sts{display:flex;gap:16px;}
+.sn{font-size:21px;font-weight:700;line-height:1;}
+.sl{font-size:10px;color:var(--mt);text-transform:uppercase;letter-spacing:.5px;}
+.sg{color:var(--gn);}.sy{color:var(--yw);}.sr{color:var(--rd);}
+.sch{background:var(--sf2);border:1px solid var(--bd);border-radius:6px;color:var(--tx);font-family:var(--fn);font-size:13px;padding:6px 11px;outline:none;width:200px;}
+.sch:focus{border-color:var(--ac);}
+.tw{overflow-y:auto;flex:1;}
+table{width:100%;border-collapse:collapse;}
+thead th{background:var(--sf2);padding:8px 13px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--mt);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:2;}
+tbody tr{border-bottom:1px solid var(--bd);transition:background .1s;}
+tbody tr:hover{background:rgba(124,92,252,.05);}
+td{padding:8px 13px;vertical-align:middle;}
+.bge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;}
+.ba{background:#14532d44;color:var(--gn);border:1px solid #22c55e44;}
+.bs{background:#450a0a44;color:var(--rd);border:1px solid #ef444444;}
+.be{background:#45260a44;color:var(--yw);border:1px solid #f59e0b44;}
+.bt{background:#1e1b4b44;color:var(--ac2);border:1px solid #7c5cfc44;}
+.kt{font-family:var(--mo);color:var(--ac2);font-size:12px;}
+.mt2{color:var(--mt);font-size:12px;}
+.ac2{display:flex;gap:5px;flex-wrap:wrap;}
+.em{text-align:center;padding:45px 20px;color:var(--mt);}
+.em .ico{font-size:30px;margin-bottom:9px;}
+.em .ms{font-size:13px;}
+.em .sb{font-size:11px;color:#333;margin-top:5px;font-family:var(--mo);}
+
+/* DIAGNÓSTICO */
+#db{background:#160404;border:1px solid var(--rd);border-radius:10px;padding:15px 17px;margin:14px;display:none;}
+#db h4{color:var(--rd);margin-bottom:10px;font-size:13px;}
+.di{background:#1c0505;border:1px solid #3a1212;border-radius:7px;padding:11px 13px;margin-bottom:7px;font-size:13px;line-height:1.65;}
+.di:last-child{margin-bottom:0;}
+.di strong{color:#fca5a5;}
+.di code{background:#240808;padding:2px 6px;border-radius:4px;font-family:var(--mo);font-size:11px;color:#fca5a5;}
+#sh{background:#030d03;border:1px solid var(--gn);border-radius:10px;padding:15px 17px;margin:0 14px 14px;display:none;}
+#sh h4{color:var(--gn);margin-bottom:8px;font-size:13px;}
+#sh p{color:var(--mt);font-size:12px;margin-bottom:9px;line-height:1.6;}
+#sh pre{background:#010901;border:1px solid #1a3a1a;border-radius:6px;padding:13px;font-family:var(--mo);font-size:12px;line-height:1.7;color:#86efac;overflow-x:auto;white-space:pre;}
+
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:200;}
+.ov.op{display:flex;}
+.mo{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:24px;width:350px;display:flex;flex-direction:column;gap:13px;}
+.mo h3{font-size:15px;}
+.mo p{color:var(--mt);font-size:13px;line-height:1.6;}
+.ma{display:flex;gap:9px;justify-content:flex-end;}
+#toast{position:fixed;bottom:22px;right:22px;padding:10px 17px;border-radius:8px;font-size:13px;display:none;z-index:999;border:1px solid;}
+#toast.ok{background:#052e16;color:var(--gn);border-color:var(--gn);}
+#toast.er{background:#1a0505;color:var(--rd);border-color:var(--rd);}
+#toast.inf{background:#1e1b4b;color:var(--ac2);border-color:var(--ac);}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🔑 LicenseAdmin <span>/ painel de controle</span></div>
+  <div class="cs"><div class="dot" id="dot"></div><span id="ct">desconectado</span></div>
+</header>
+<div id="cfg">
+  <div class="fi"><label>Supabase URL</label><input type="text" id="su" placeholder="https://xxxxxxxxxxxx.supabase.co"></div>
+  <div class="fi"><label>Anon Key</label><input type="password" id="sk" placeholder="eyJhbGciOiJIUzI1NiIs..."></div>
+  <button class="btn bp" onclick="conectar()">Conectar</button>
+</div>
+<main>
+<aside>
+  <div class="st">Gerar Nova Chave</div>
+  <div class="fg"><label>Nome do cliente</label><input type="text" id="gn" placeholder="Ex: João Silva"></div>
+  <div class="fg"><label>Duração</label>
+    <select id="gd">
+      <option value="7">Semanal — 7 dias</option>
+      <option value="30" selected>Mensal — 30 dias</option>
+      <option value="90">Trimestral — 90 dias</option>
+      <option value="365">Anual — 365 dias</option>
+    </select>
+  </div>
+  <div class="fg"><label>Quantidade</label>
+    <div class="qr">
+      <input type="text" id="qq" value="1">
+      <button class="btn bg" style="flex:1" id="bger" onclick="gerarChaves()" disabled>⚡ Gerar</button>
+    </div>
+  </div>
+  <div class="rb" id="rs">
+    <div class="rl">✅ Chave gerada com sucesso</div>
+    <div class="rk" id="rk"></div>
+    <div class="rm" id="rm"></div>
+    <div class="ra">
+      <button class="btn bh bsm" style="flex:1" onclick="copiarUnica()">📋 Copiar</button>
+      <button class="btn bh bsm" style="flex:1" onclick="copiarWhats()">📱 WhatsApp</button>
+    </div>
+  </div>
+  <div id="rl2" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+      <span style="font-size:10px;color:var(--gn);text-transform:uppercase;letter-spacing:.8px">✅ Lote gerado</span>
+      <button class="btn bh bsm" onclick="copiarLote()">📋 Copiar Tudo</button>
+    </div>
+    <div class="lb" id="ll"></div>
+  </div>
+  <div class="st">Ações</div>
+  <button class="btn bh" onclick="listar()" id="bref" disabled>🔄 Atualizar lista</button>
+  <button class="btn bh" onclick="exportCSV()" id="bexp" disabled>📥 Exportar CSV</button>
+</aside>
+<section>
+  <div class="th">
+    <div class="sts">
+      <div><div class="sn sg" id="sa">—</div><div class="sl">Ativas</div></div>
+      <div><div class="sn sy" id="str">—</div><div class="sl">Trial</div></div>
+      <div><div class="sn sr" id="ss">—</div><div class="sl">Suspensas</div></div>
+      <div><div class="sn" id="stot" style="color:var(--tx)">—</div><div class="sl">Total</div></div>
+    </div>
+    <input class="sch" id="busca" placeholder="🔍 Buscar nome ou chave..." oninput="filtrar()" disabled>
+  </div>
+  <div id="db"><h4>⚠️ Erro detectado — leia o diagnóstico:</h4><div id="dl"></div></div>
+  <div id="sh">
+    <h4>📋 Execute este SQL no Supabase para corrigir</h4>
+    <p>Vá em <strong>SQL Editor</strong> no painel do Supabase, cole o código abaixo e clique em <strong>RUN</strong>. Depois clique em Conectar novamente.</p>
+    <pre id="sc"></pre>
+    <button class="btn bh bsm" style="margin-top:9px" onclick="copiarSQL()">📋 Copiar SQL</button>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Chave</th><th>Cliente</th><th>Status</th><th>Expira em</th><th>Ativado em</th><th>Ações</th></tr></thead>
+      <tbody id="tb">
+        <tr><td colspan="6"><div class="em"><div class="ico">🔌</div><div class="ms">Preencha os dados acima e clique em Conectar</div></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+<div class="ov" id="modal">
+  <div class="mo">
+    <h3 id="mt"></h3><p id="md"></p>
+    <div class="ma"><button class="btn bh" onclick="fModal()">Cancelar</button><button class="btn bd2" id="mc">Confirmar</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+let URL2='',KEY='',todos=[],uChave='',uNome='',uDias=30,lote=[];
+const SQL_T=`-- Cole no SQL Editor do Supabase e clique em RUN
+
+create table if not exists licenses (
+  id uuid default gen_random_uuid() primary key,
+  license_key text unique not null,
+  user_name text,
+  status text default 'active',
+  device_id text,
+  session_id uuid,
+  expires_at timestamptz,
+  activated_at timestamptz,
+  created_at timestamptz default now()
+);
+
+create table if not exists packages (
+  id uuid default gen_random_uuid() primary key,
+  name text not null,
+  price numeric not null,
+  duration_days int not null,
+  is_active boolean default true,
+  sort_order int default 0
+);
+
+create table if not exists notifications (
+  id uuid default gen_random_uuid() primary key,
+  title text not null,
+  message text not null,
+  link text,
+  created_at timestamptz default now()
+);`;
+
+const SQL_R=`-- Cole no SQL Editor do Supabase e clique em RUN
+-- Desativa RLS para o painel admin funcionar
+
+alter table licenses disable row level security;
+alter table packages disable row level security;
+alter table notifications disable row level security;`;
+
+function H(){return{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=representation'};}
+
+async function GET(p){
+  const r=await fetch(URL2+p,{headers:H()});
+  const b=await r.json().catch(()=>({}));
+  if(!r.ok)throw{s:r.status,b,u:URL2+p};
+  return b;
+}
+async function POST(p,d){
+  const r=await fetch(URL2+p,{method:'POST',headers:H(),body:JSON.stringify(d)});
+  const b=await r.json().catch(()=>({}));
+  if(!r.ok)throw{s:r.status,b};
+  return b;
+}
+async function PATCH(p,d){
+  const r=await fetch(URL2+p,{method:'PATCH',headers:H(),body:JSON.stringify(d)});
+  if(!r.ok){const b=await r.json().catch(()=>({}));throw{s:r.status,b};}
+  return true;
+}
+
+function diag(err,ctx){
+  document.getElementById('db').style.display='block';
+  const st=err.s||0;
+  const msg=JSON.stringify(err.b||'').toLowerCase();
+  let itens=[],sql='';
+  if(!URL2||!KEY){
+    itens.push({t:'URL ou Key não preenchida',d:'Preencha os dois campos e clique em Conectar.'});
+  } else if(st===0||msg.includes('failed to fetch')){
+    itens.push({t:'Não alcançou o Supabase',d:'Verifique se a URL está correta — deve ser exatamente como aparece em <strong>Settings → API → Project URL</strong>. Exemplo: <code>https://abcxyz.supabase.co</code>'});
+    itens.push({t:'Verifique sua internet',d:'Tente abrir a URL do Supabase no navegador para confirmar que ela responde.'});
+  } else if(st===401||msg.includes('invalid api key')||msg.includes('jwt')){
+    itens.push({t:'Chave inválida (erro 401)',d:'A Anon Key está errada. Vá em <strong>Settings → API → anon public</strong> no Supabase e copie novamente. Ela começa com <code>eyJhbGci...</code>'});
+  } else if(st===404||msg.includes('relation')||msg.includes('does not exist')){
+    itens.push({t:'Tabela não encontrada (erro 404)',d:'As tabelas do banco ainda não foram criadas. Execute o SQL abaixo no Supabase.'});
+    sql=SQL_T;
+  } else if(st===403||msg.includes('permission denied')||msg.includes('rls')||msg.includes('policy')){
+    itens.push({t:'Acesso negado — RLS bloqueando (erro 403)',d:'O Row Level Security está impedindo o acesso. Execute o SQL abaixo para desativá-lo.'});
+    sql=SQL_R;
+  } else if(st===406){
+    itens.push({t:'Tabela vazia ou RLS ativo (erro 406)',d:'Pode ser que a tabela esteja vazia (normal no início) ou que o RLS esteja bloqueando. Tente o SQL abaixo.'});
+    sql=SQL_R;
+  } else if(st===400){
+    itens.push({t:'Requisição inválida (erro 400)',d:'Detalhe: <code>'+(err.b?.message||msg).slice(0,180)+'</code>'});
+  } else {
+    itens.push({t:'Erro '+st+' ao '+ctx,d:'Detalhe: <code>'+JSON.stringify(err.b||'').slice(0,200)+'</code>'});
+  }
+  document.getElementById('dl').innerHTML=itens.map(i=>`<div class="di"><strong>${i.t}</strong><br>${i.d}</div>`).join('');
+  const sh=document.getElementById('sh');
+  if(sql){sh.style.display='block';document.getElementById('sc').textContent=sql;}
+  else sh.style.display='none';
+}
+function limpaDiag(){
+  document.getElementById('db').style.display='none';
+  document.getElementById('sh').style.display='none';
+}
+function setDot(t,s){
+  document.getElementById('dot').className='dot'+(s==='ok'?' ok':s==='er'?' er':'');
+  document.getElementById('ct').textContent=t;
+}
+function hab(v){['bger','bref','bexp','busca'].forEach(id=>{const e=document.getElementById(id);if(e)e.disabled=!v;});}
+
+async function conectar(){
+  URL2=document.getElementById('su').value.trim().replace(/\/+$/,'');
+  KEY=document.getElementById('sk').value.trim();
+  if(!URL2||!KEY){toast('Preencha URL e Key','er');return;}
+  if(!URL2.startsWith('https://')){toast('URL deve começar com https://','er');return;}
+  localStorage.setItem('sb_url',URL2);localStorage.setItem('sb_key',KEY);
+  setDot('conectando...','');
+  await listar();
+}
+
+async function listar(){
+  limpaDiag();
+  document.getElementById('tb').innerHTML='<tr><td colspan="6"><div class="em"><div class="ico">⏳</div><div class="ms">Carregando...</div></div></td></tr>';
+  try{
+    const r=await fetch(URL2+'/rest/v1/licenses?order=created_at.desc&limit=500',{headers:Object.assign({},H(),{'Accept':'application/json'})});
+    let d=[];
+    if(r.status===200){d=await r.json().catch(()=>[]);if(!Array.isArray(d))d=[];}
+    else if(r.status===406){d=[];}
+    else{const b=await r.json().catch(()=>({}));throw{s:r.status,b};}
+    todos=d;renderTabela(todos);stats(todos);hab(true);
+    setDot('conectado — '+todos.length+' licença(s)','ok');
+    limpaDiag();toast('Conectado!','ok');
+  }catch(err){
+    hab(false);setDot('erro','er');
+    document.getElementById('tb').innerHTML='<tr><td colspan="6"><div class="em"><div class="ico">❌</div><div class="ms">Erro ao carregar dados</div><div class="sb">Veja o diagnóstico abaixo</div></div></td></tr>';
+    diag(err,'carregar licenças');toast('Erro — veja o diagnóstico','er');
+  }
+}
+
+function stats(l){
+  document.getElementById('sa').textContent=l.filter(x=>x.status==='active').length;
+  document.getElementById('str').textContent=l.filter(x=>x.status==='trial').length;
+  document.getElementById('ss').textContent=l.filter(x=>x.status==='suspended').length;
+  document.getElementById('stot').textContent=l.length;
+}
+function filtrar(){
+  const q=document.getElementById('busca').value.toLowerCase();
+  renderTabela(todos.filter(l=>(l.license_key||'').toLowerCase().includes(q)||(l.user_name||'').toLowerCase().includes(q)));
+}
+function renderTabela(lista){
+  const tb=document.getElementById('tb');
+  if(!lista.length){tb.innerHTML='<tr><td colspan="6"><div class="em"><div class="ico">📭</div><div class="ms">Nenhuma licença encontrada</div></div></td></tr>';return;}
+  tb.innerHTML=lista.map(l=>{
+    const ex=l.expires_at?new Date(l.expires_at):null;
+    const exp=ex&&ex<new Date()&&l.status==='active';
+    const st=exp?'expired':(l.status||'active');
+    const bc={active:'ba',suspended:'bs',expired:'be',trial:'bt'};
+    const bl={active:'Ativa',suspended:'Suspensa',expired:'Expirada',trial:'Trial'};
+    const k=e(l.license_key),n=e(l.user_name||'');
+    return`<tr><td><span class="kt">${k}</span></td><td>${l.user_name?n:'<span class="mt2">—</span>'}</td>
+    <td><span class="bge ${bc[st]||'ba'}">${bl[st]||st}</span></td>
+    <td><span class="mt2">${ex?ex.toLocaleDateString('pt-BR'):'—'}</span></td>
+    <td><span class="mt2">${l.activated_at?new Date(l.activated_at).toLocaleDateString('pt-BR'):'—'}</span></td>
+    <td><div class="ac2">
+    ${l.status==='suspended'?`<button class="btn bok" onclick="acao('reativar','${k}','${n}')">Reativar</button>`:`<button class="btn bd2" onclick="acao('suspender','${k}','${n}')">Suspender</button>`}
+    <button class="btn bw" onclick="acao('resetPC','${k}','${n}')">Reset PC</button>
+    <button class="btn bh bsm" onclick="acao('renovar','${k}','${n}')">+30d</button>
+    </div></td></tr>`;
+  }).join('');
+}
+function e(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+
+function gKey(){const r=()=>Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4).padEnd(4,'X');return`INFL-${r()}-${r()}-${r()}`;}
+async function criarLicenca(nome,dias){
+  try{
+    const res=await fetch(URL2+'/rest/v1/rpc/gerar_licenca',{method:'POST',headers:H(),body:JSON.stringify({p_user_name:nome,p_dias:dias})});
+    if(res.ok){const ch=await res.json();if(typeof ch==='string'&&ch.length>5)return ch;}
+  }catch(ex){}
+  const chave=gKey();
+  const exp=new Date();exp.setDate(exp.getDate()+dias);
+  await POST('/rest/v1/licenses',{license_key:chave,user_name:nome||null,status:'active',expires_at:exp.toISOString()});
+  return chave;
+}
+async function gerarChaves(){
+  limpaDiag();
+  const nome=document.getElementById('gn').value.trim();
+  const dias=parseInt(document.getElementById('gd').value);
+  const qty=Math.max(1,Math.min(50,parseInt(document.getElementById('qq').value)||1));
+  if(!nome){toast('Digite o nome do cliente','er');return;}
+  const btn=document.getElementById('bger');
+  btn.disabled=true;btn.textContent='⏳ Gerando...';
+  document.getElementById('rs').style.display='none';
+  document.getElementById('rl2').style.display='none';
+  try{
+    if(qty===1){
+      const ch=await criarLicenca(nome,dias);
+      uChave=ch;uNome=nome;uDias=dias;
+      const ex=new Date();ex.setDate(ex.getDate()+dias);
+      document.getElementById('rk').textContent=ch;
+      document.getElementById('rm').textContent=`${nome}  ·  ${dias} dias  ·  até ${ex.toLocaleDateString('pt-BR')}`;
+      document.getElementById('rs').style.display='flex';
+      toast('Chave gerada!','ok');
+    }else{
+      lote=[];
+      for(let i=0;i<qty;i++)lote.push(await criarLicenca(`${nome} ${i+1}`,dias));
+      document.getElementById('ll').innerHTML=lote.map(c=>`<div class="li">${c}</div>`).join('');
+      document.getElementById('rl2').style.display='block';
+      toast(`${qty} chaves geradas!`,'ok');
+    }
+    await listar();
+  }catch(err){diag(err,'gerar chave');toast('Erro ao gerar — veja o diagnóstico','er');}
+  finally{btn.disabled=false;btn.textContent='⚡ Gerar';}
+}
+
+function acao(tipo,chave,nome){
+  const c={
+    suspender:{t:'Suspender licença',d:`${nome||chave} perderá acesso no próximo heartbeat (até 60s).`,cl:'bd2',lb:'Suspender'},
+    reativar:{t:'Reativar licença',d:`${nome||chave} voltará a ter acesso normalmente.`,cl:'bok',lb:'Reativar'},
+    resetPC:{t:'Resetar dispositivo',d:`${nome||chave} poderá ativar em um novo computador.`,cl:'bw',lb:'Resetar'},
+    renovar:{t:'Renovar +30 dias',d:`Adiciona 30 dias para ${nome||chave}.`,cl:'bok',lb:'Renovar'},
+  }[tipo];
+  document.getElementById('mt').textContent=c.t;
+  document.getElementById('md').textContent=c.d;
+  const btn=document.getElementById('mc');
+  btn.className='btn '+c.cl;btn.textContent=c.lb;
+  btn.onclick=()=>{fModal();exAcao(tipo,chave);};
+  document.getElementById('modal').classList.add('op');
+}
+function fModal(){document.getElementById('modal').classList.remove('op');}
+async function exAcao(tipo,chave){
+  const ex=new Date();ex.setDate(ex.getDate()+30);
+  const p={suspender:{status:'suspended'},reativar:{status:'active'},resetPC:{device_id:null,session_id:null},renovar:{expires_at:ex.toISOString(),status:'active'}}[tipo];
+  try{await PATCH('/rest/v1/licenses?license_key=eq.'+encodeURIComponent(chave),p);toast('Feito!','ok');await listar();}
+  catch(err){diag(err,tipo);toast('Erro — veja o diagnóstico','er');}
+}
+
+function copiarUnica(){navigator.clipboard.writeText(uChave);toast('Chave copiada!','ok');}
+function copiarWhats(){
+  const ex=new Date();ex.setDate(ex.getDate()+uDias);
+  navigator.clipboard.writeText(`🔑 *Sua Chave de Acesso*\n\nChave: \`${uChave}\`\nValidade: ${ex.toLocaleDateString('pt-BR')}\n\nAcesse lovable.dev, abra a extensão e ative sua chave!`);
+  toast('Mensagem para WhatsApp copiada!','ok');
+}
+function copiarLote(){navigator.clipboard.writeText(lote.join('\n'));toast('Todas as chaves copiadas!','ok');}
+function copiarSQL(){navigator.clipboard.writeText(document.getElementById('sc').textContent);toast('SQL copiado!','inf');}
+function exportCSV(){
+  if(!todos.length){toast('Sem dados','er');return;}
+  const cols=['license_key','user_name','status','expires_at','activated_at','created_at'];
+  const csv=[cols.join(','),...todos.map(l=>cols.map(c=>`"${String(l[c]||'').replace(/"/g,'""')}"`).join(','))].join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='licencas_'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+  toast('CSV exportado!','ok');
+}
+function toast(msg,t){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className=t||'inf';el.style.display='block';
+  clearTimeout(window._tt);window._tt=setTimeout(()=>el.style.display='none',3500);
+}
+window.onload=()=>{
+  const u=localStorage.getItem('sb_url'),k=localStorage.getItem('sb_key');
+  if(u)document.getElementById('su').value=u;
+  if(k)document.getElementById('sk').value=k;
+  if(u&&k){URL2=u;KEY=k;listar();}
+};
+document.getElementById('modal').addEventListener('click',ev=>{if(ev.target===document.getElementById('modal'))fModal();});
+</script>
+</body>
+</html>
